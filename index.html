@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAEP Student Event Registration</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      background-color: #1e3a8a;
+      color: white;
+      padding: 15px;
+      border-radius: 6px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    header p {
+      margin: 5px 0 0 0;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .nav-buttons {
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .nav-buttons button {
+      padding: 10px 15px;
+      margin: 0 5px;
+      cursor: pointer;
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #1d4ed8;
+    }
+
+    .card {
+      background: white;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+      border-radius: 6px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    h2 {
+      margin-top: 0;
+      color: #1e3a8a;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .action-btn {
+      margin-top: 15px;
+      padding: 10px 18px;
+      background-color: #16a34a;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .action-btn:hover {
+      background-color: #15803d;
+    }
+
+    .note {
+      background-color: #fef3c7;
+      padding: 10px;
+      border-left: 4px solid #f59e0b;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .message {
+      font-weight: bold;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background-color: #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SAEP Event Registration System</h1>
+    <p>Student Affairs and External Programs (Group 1 - IT3-2)</p>
+  </header>
+
+  <!-- Simple Screen Navigation -->
+  <div class="nav-buttons">
+    <button onclick="showSection('loginSection')">1. Login</button>
+    <button onclick="showSection('studentSection')">2. Student Form</button>
+    <button onclick="showSection('adminSection')">3. SAEP Admin</button>
+  </div>
+
+  <!-- SCREEN 1: SIMPLE LOGIN -->
+  <section id="loginSection" class="card">
+    <h2>Login</h2>
+    <label>Select Role:</label>
+    <select id="userRole">
+      <option value="student">Student Organization</option>
+      <option value="admin">SAEP Staff / Admin</option>
+    </select>
+
+    <label>Username / Email:</label>
+    <input type="text" id="username" placeholder="e.g., itsociety@university.edu">
+
+    <label>Password:</label>
+    <input type="password" id="password" placeholder="Enter password">
+
+    <button class="action-btn" onclick="loginUser()">Login</button>
+    <p id="loginMessage" class="message"></p>
+  </section>
+
+  <!-- SCREEN 2: STUDENT EVENT REQUEST FORM -->
+  <section id="studentSection" class="card hidden">
+    <h2>Submit Event Request</h2>
+    <p class="note">University Policy: Event requests must be submitted at least <b>14 days (2 weeks)</b> before the scheduled event date.</p>
+
+    <label>Organization Name:</label>
+    <input type="text" id="orgName" placeholder="e.g., IT Society">
+
+    <label>Event Title:</label>
+    <input type="text" id="eventTitle" placeholder="e.g., Web Development Seminar">
+
+    <label>Event Type:</label>
+    <select id="eventType">
+      <option value="On-Campus">On-Campus</option>
+      <option value="Off-Campus">Off-Campus</option>
+    </select>
+
+    <label>Scheduled Event Date:</label>
+    <input type="date" id="eventDate">
+
+    <label>Upload Required Documents (Request Letter, Venue Reservation, Program Flow, Budget Proposal):</label>
+    <input type="file" id="eventFiles" multiple>
+
+    <button class="action-btn" onclick="submitEvent()">Submit Request</button>
+    <p id="formMessage" class="message"></p>
+  </section>
+
+  <!-- SCREEN 3: SAEP ADMIN MONITORING TABLE -->
+  <section id="adminSection" class="card hidden">
+    <h2>SAEP Event Monitoring Dashboard</h2>
+
+    <label>Search Event or Organization:</label>
+    <input type="text" id="searchInput" onkeyup="filterEvents()" placeholder="Type to search...">
+
+    <table>
+      <thead>
+        <tr>
+          <th>Organization</th>
+          <th>Event Title</th>
+          <th>Type</th>
+          <th>Event Date</th>
+          <th>Status</th>
+          <th>Update Status</th>
+        </tr>
+      </thead>
+      <tbody id="eventTableBody">
+        <!-- Rows will be added here by JavaScript -->
+      </tbody>
+    </table>
+  </section>
+
+  <script>
+    // Sample starting data (acts like a temporary database)
+    let eventsList = [
+      {
+        org: "Computer Science Society",
+        title: "Web Dev Bootcamp",
+        type: "On-Campus",
+        date: "2026-12-28",
+        status: "Pending"
+      },
+      {
+        org: "Junior Marketing Assoc.",
+        title: "Industry Field Trip",
+        type: "Off-Campus",
+        date: "2027-01-10",
+        status: "Approved"
+      }
+    ];
+
+    // Function 1: Switch between Login, Student, and Admin screens
+    function showSection(sectionId) {
+      document.getElementById("loginSection").classList.add("hidden");
+      document.getElementById("studentSection").classList.add("hidden");
+      document.getElementById("adminSection").classList.add("hidden");
+
+      document.getElementById(sectionId).classList.remove("hidden");
+
+      if (sectionId === "adminSection") {
+        displayEvents();
+      }
+    }
+
+    // Function 2: Simple Login Check
+    function loginUser() {
+      let role = document.getElementById("userRole").value;
+      let username = document.getElementById("username").value;
+
+      if (username === "") {
+        document.getElementById("loginMessage").style.color = "red";
+        document.getElementById("loginMessage").innerText = "Please enter your username.";
+        return;
+      }
+
+      document.getElementById("loginMessage").innerText = "";
+      if (role === "student") {
+        showSection("studentSection");
+      } else {
+        showSection("adminSection");
+      }
+    }
+
+    // Function 3: Submit Event with 14-Day (Two-Week) Deadline Check
+    function submitEvent() {
+      let org = document.getElementById("orgName").value;
+      let title = document.getElementById("eventTitle").value;
+      let type = document.getElementById("eventType").value;
+      let eventDateValue = document.getElementById("eventDate").value;
+      let msg = document.getElementById("formMessage");
+
+      // Check if fields are empty
+      if (org === "" || title === "" || eventDateValue === "") {
+        msg.style.color = "red";
+        msg.innerText = "Error: Please fill in all required fields.";
+        return;
+      }
+
+      // Calculate days between today and the scheduled event date
+      let today = new Date();
+      let chosenDate = new Date(eventDateValue);
+      let timeDiff = chosenDate - today;
+      let daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+      // Enforce the 14-day university policy
+      if (daysDiff < 14) {
+        msg.style.color = "red";
+        msg.innerText = "Blocked: Submissions must be at least 14 days before the event (" + daysDiff + " days left).";
+        return;
+      }
+
+      // Add new event to the list
+      eventsList.push({
+        org: org,
+        title: title,
+        type: type,
+        date: eventDateValue,
+        status: "Pending"
+      });
+
+      msg.style.color = "green";
+      msg.innerText = "Success! Event request submitted for SAEP review.";
+
+      // Clear form inputs
+      document.getElementById("orgName").value = "";
+      document.getElementById("eventTitle").value = "";
+      document.getElementById("eventDate").value = "";
+    }
+
+    // Function 4: Show all events in the SAEP Admin Table
+    function displayEvents() {
+      let tableBody = document.getElementById("eventTableBody");
+      tableBody.innerHTML = "";
+
+      for (let i = 0; i < eventsList.length; i++) {
+        let item = eventsList[i];
+        let row = `
+          <tr>
+            <td>${item.org}</td>
+            <td>${item.title}</td>
+            <td>${item.type}</td>
+            <td>${item.date}</td>
+            <td><b>${item.status}</b></td>
+            <td>
+              <select onchange="updateStatus(${i}, this.value)">
+                <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="For Revision" ${item.status === "For Revision" ? "selected" : ""}>For Revision</option>
+                <option value="Approved" ${item.status === "Approved" ? "selected" : ""}>Approved</option>
+                <option value="Rejected" ${item.status === "Rejected" ? "selected" : ""}>Rejected</option>
+              </select>
+            </td>
+          </tr>
+        `;
+        tableBody.innerHTML += row;
+      }
+    }
+
+    // Function 5: Update Event Status
+    function updateStatus(index, newStatus) {
+      eventsList[index].status = newStatus;
+      displayEvents();
+    }
+
+    // Function 6: Search / Filter Events
+    function filterEvents() {
+      let searchText = document.getElementById("searchInput").value.toLowerCase();
+      let rows = document.getElementById("eventTableBody").getElementsByTagName("tr");
+
+      for (let i = 0; i < rows.length; i++) {
+        let rowText = rows[i].innerText.toLowerCase();
+        if (rowText.includes(searchText)) {
+          rows[i].style.display = "";
+        } else {
+          rows[i].style.display = "none";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
