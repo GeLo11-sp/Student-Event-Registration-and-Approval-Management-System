@@ -88,6 +88,11 @@ th{color:var(--mute);font-size:13px}
   <input id="user" type="email" autocomplete="username" placeholder="Enter your email">
   <label for="pass">Password</label>
   <input id="pass" type="password" autocomplete="current-password" placeholder="Enter password">
+    <label style="font-weight:400">
+    <input type="checkbox" style="width:auto"
+      onchange="document.getElementById('pass').type=this.checked?'text':'password'">
+    Show password
+  </label>
   <button class="btn" id="loginBtn" style="margin-top:16px">Log in</button>
   <p class="msg err" id="loginMsg" role="alert"></p>
 </section>
