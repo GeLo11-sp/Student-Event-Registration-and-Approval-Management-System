@@ -1,373 +1,326 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAEP Student Event Registration</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f4f6f9;
-      margin: 0;
-      padding: 20px;
-      color: #333;
-    }
-
-    header {
-      text-align: center;
-      background-color: #1e3a8a;
-      color: white;
-      padding: 15px;
-      border-radius: 6px;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 22px;
-    }
-
-    header p {
-      margin: 5px 0 0 0;
-      font-size: 14px;
-      opacity: 0.9;
-    }
-
-    .nav-buttons {
-      text-align: center;
-      margin: 15px 0;
-    }
-
-    .nav-buttons button {
-      padding: 10px 15px;
-      margin: 0 5px;
-      cursor: pointer;
-      background-color: #2563eb;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-
-    .nav-buttons button:hover {
-      background-color: #1d4ed8;
-    }
-
-    .card {
-      background: white;
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 20px;
-      border-radius: 6px;
-      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    }
-
-    .hidden {
-      display: none;
-    }
-
-    h2 {
-      margin-top: 0;
-      color: #1e3a8a;
-      border-bottom: 2px solid #e2e8f0;
-      padding-bottom: 8px;
-    }
-
-    label {
-      display: block;
-      margin-top: 12px;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      box-sizing: border-box;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 14px;
-    }
-
-    .action-btn {
-      margin-top: 15px;
-      padding: 10px 18px;
-      background-color: #16a34a;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-      font-size: 14px;
-      font-weight: bold;
-    }
-
-    .action-btn:hover {
-      background-color: #15803d;
-    }
-
-    .note {
-      background-color: #fef3c7;
-      padding: 10px;
-      border-left: 4px solid #f59e0b;
-      font-size: 14px;
-      margin-bottom: 15px;
-    }
-
-    .message {
-      font-weight: bold;
-      margin-top: 12px;
-      font-size: 14px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 15px;
-    }
-
-    th, td {
-      border: 1px solid #ddd;
-      padding: 8px;
-      text-align: left;
-      font-size: 13px;
-    }
-
-    th {
-      background-color: #e2e8f0;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAEP Event Registration</title>
+<meta name="claude:search" content="A university event request system for Student Affairs and External Programs. Student organizations log in, submit event requests with required documents under a 14-day rule, and track status; SAEP staff review, filter, comment on and approve or reject requests. Similar to a small approvals tracker.">
+<style>
+:root{--bg:#f3f5f9;--card:#fff;--ink:#1b2333;--mute:#5b6577;--line:#dde2ec;--brand:#1e3a8a;--brand2:#2563eb;--ok:#15803d;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--pend:#334155;--pendbg:#e2e8f0;--rev:#9a3412;--revbg:#ffedd5}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#182033;--ink:#e8ecf5;--mute:#9aa6bd;--line:#2a3550;--brand:#93b4ff;--brand2:#3b82f6;--ok:#86efac;--okbg:#14351f;--warn:#fcd34d;--warnbg:#3a2f0b;--bad:#fca5a5;--badbg:#3f1717;--pend:#cbd5e1;--pendbg:#26314a;--rev:#fdba74;--revbg:#3b2210}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#182033;--ink:#e8ecf5;--mute:#9aa6bd;--line:#2a3550;--brand:#93b4ff;--brand2:#3b82f6;--ok:#86efac;--okbg:#14351f;--warn:#fcd34d;--warnbg:#3a2f0b;--bad:#fca5a5;--badbg:#3f1717;--pend:#cbd5e1;--pendbg:#26314a;--rev:#fdba74;--revbg:#3b2210}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--brand);color:#fff;padding:14px 18px;border-radius:10px}
+:root[data-theme="dark"] header.top,:root:not([data-theme="light"]) header.top{color:#0f1420}
+header.top h1{margin:0;font-size:19px}
+header.top p{margin:2px 0 0;font-size:13px;opacity:.85}
+.who{display:flex;align-items:center;gap:10px;font-size:13px}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:6px;padding:9px 16px;font-weight:600;background:var(--brand2);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.btn.ok{background:#15803d}.btn.bad{background:#b91c1c}.btn.sm{padding:5px 10px;font-size:13px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:16px}
+.card h2{margin:0 0 12px;font-size:18px;color:var(--brand)}
+.hidden{display:none!important}
+label{display:block;margin-top:12px;font-weight:600;font-size:14px}
+input,select,textarea{width:100%;margin-top:5px;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--bg);color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+@media(max-width:640px){.grid2{grid-template-columns:1fr}}
+.tabs{display:flex;gap:6px;margin-top:16px;border-bottom:2px solid var(--line)}
+.tabs button{background:none;border:0;padding:10px 16px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected="true"]{color:var(--brand);border-color:var(--brand2)}
+.note{background:var(--warnbg);color:var(--warn);border-left:4px solid #f59e0b;padding:10px 12px;border-radius:4px;font-size:14px}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.msg{font-weight:600;margin-top:10px;font-size:14px;min-height:1.2em}
+.err{color:var(--bad)}.good{color:var(--ok)}
+.docs{border:1px solid var(--line);border-radius:8px;margin-top:6px}
+.doc{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.doc:last-child{border:0}
+.doc .n{flex:1 1 200px;font-size:14px}
+.doc input{width:auto;margin:0;flex:1 1 180px;font-size:13px}
+.doc .tick{font-size:18px;width:22px;color:var(--mute)}
+.doc.done .tick{color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--bg);text-align:left;color:var(--ink)}
+.stat b{display:block;font-size:24px}.stat span{font-size:13px;color:var(--mute)}
+.stat.on{border-color:var(--brand2);box-shadow:0 0 0 2px var(--brand2) inset}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.bar>*{flex:1 1 150px;margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;min-width:640px}
+th,td{padding:9px 8px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-size:13px}
+th[data-sort]{cursor:pointer;user-select:none}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.s-Pending{background:var(--pendbg);color:var(--pend)}.s-Approved{background:var(--okbg);color:var(--ok)}
+.s-Rejected{background:var(--badbg);color:var(--bad)}.s-For\ Revision{background:var(--revbg);color:var(--rev)}
+.late{color:var(--bad);font-size:12px;font-weight:600}
+.empty{text-align:center;color:var(--mute);padding:28px 8px}
+.req{border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:12px}
+.req h3{margin:0 0 4px;font-size:16px}
+.remark{background:var(--revbg);color:var(--rev);padding:8px 10px;border-radius:6px;margin-top:8px;font-size:14px}
+.steps{display:flex;gap:6px;margin-top:10px;font-size:12px;flex-wrap:wrap}
+.steps span{padding:3px 10px;border-radius:99px;background:var(--pendbg);color:var(--mute)}
+.steps span.on{background:var(--brand2);color:#fff}
+.row-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(10,15,30,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal .card{margin:0;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.hist{font-size:13px;color:var(--mute);padding-left:18px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b2333;color:#fff;padding:10px 18px;border-radius:8px;z-index:30;font-size:14px;max-width:90vw}
+.demo{font-size:13px;color:var(--mute);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.demo button{background:none;border:0;color:var(--brand2);text-decoration:underline;padding:0}
+</style>
 </head>
 <body>
+<div class="wrap">
+<header class="top">
+  <div><h1>SAEP Event Registration</h1><p>Student Affairs and External Programs (Group 1 - IT3-2)</p></div>
+  <div class="who hidden" id="who"><span id="whoText"></span><button class="btn ghost sm" id="logout">Log out</button></div>
+</header>
 
-  <header>
-    <h1>SAEP Event Registration System</h1>
-    <p>Student Affairs and External Programs (Group 1 - IT3-2)</p>
-  </header>
+<!-- LOGIN -->
+<section id="login" class="card" style="max-width:440px;margin-left:auto;margin-right:auto">
+  <h2>Log in</h2>
+  <label for="role">Role</label>
+  <select id="role"><option value="student">Student organization</option><option value="admin">SAEP staff / admin</option><option value="vpsas">VP for Student Affairs and Services (VP SAS)</option><option value="vpaa">VP for Academic Affairs (VP AA)</option></select>
+  <label for="user">Email</label>
+  <input id="user" type="email" autocomplete="username" placeholder="itsociety@university.edu">
+  <label for="pass">Password</label>
+  <input id="pass" type="password" autocomplete="current-password" placeholder="Enter password">
+  <button class="btn" id="loginBtn" style="margin-top:16px">Log in</button>
+  <p class="msg err" id="loginMsg" role="alert"></p>
+  <div class="demo">Demo accounts: <button data-fill="student">Student org</button> · <button data-fill="admin">SAEP</button> · <button data-fill="vpsas">VP SAS</button> · <button data-fill="vpaa">VP AA</button></div>
+</section>
 
-  <!-- Simple Screen Navigation -->
-  <div class="nav-buttons">
-    <button onclick="showSection('loginSection')">1. Login</button>
-    <button onclick="showSection('studentSection')">2. Student Form</button>
-    <button onclick="showSection('adminSection')">3. SAEP Admin</button>
+<!-- STUDENT -->
+<section id="student" class="hidden">
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tabNew" aria-selected="true">New request</button>
+    <button role="tab" id="tabMine" aria-selected="false">My requests <span id="mineCount"></span></button>
   </div>
+  <div id="paneNew" class="card" style="margin-top:0;border-top-left-radius:0">
+    <h2>Submit event request</h2>
+    <p class="note">University policy: submit at least <b>14 days (2 weeks)</b> before the event date.</p>
+    <div class="grid2">
+      <div><label for="orgName">Organization name</label><input id="orgName"></div>
+      <div><label for="eventTitle">Event title</label><input id="eventTitle" placeholder="e.g., Web Development Seminar"></div>
+      <div><label for="eventType">Event type</label><select id="eventType"><option>On-Campus</option><option>Off-Campus</option></select></div>
+      <div><label for="eventDate">Scheduled event date</label><input type="date" id="eventDate"><div class="hint" id="dateHint">Earliest allowed date is shown once you open the picker.</div></div>
+    </div>
+    <label>Required documents</label>
+    <div class="docs" id="docs"></div>
+    <div class="hint" id="docHint"></div>
+    <button class="btn ok" id="submitBtn" style="margin-top:16px">Submit request</button>
+    <p class="msg" id="formMsg" role="alert"></p>
+  </div>
+  <div id="paneMine" class="card hidden" style="margin-top:0;border-top-left-radius:0">
+    <h2>My requests</h2>
+    <div id="mineList"></div>
+  </div>
+</section>
 
-  <!-- SCREEN 1: SIMPLE LOGIN -->
-  <section id="loginSection" class="card">
-    <h2>Login</h2>
-    <label>Select Role:</label>
-    <select id="userRole">
-      <option value="student">Student Organization</option>
-      <option value="admin">SAEP Staff / Admin</option>
-    </select>
+<!-- ADMIN -->
+<section id="admin" class="hidden">
+  <div class="card">
+    <h2 id="adminTitle">SAEP monitoring dashboard</h2>
+    <div class="stats" id="stats"></div>
+    <div class="bar">
+      <input id="search" type="search" placeholder="Search organization or event" aria-label="Search">
+      <select id="fType" aria-label="Event type"><option value="">All types</option><option>On-Campus</option><option>Off-Campus</option></select>
+      <select id="fSort" aria-label="Sort"><option value="submitted">Newest submitted</option><option value="date">Event date (soonest)</option><option value="org">Organization A–Z</option></select>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Organization</th><th>Event</th><th>Type</th><th>Event date</th><th>Status</th><th>Stage</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+</section>
+</div>
 
-    <label>Username / Email:</label>
-    <input type="text" id="username" placeholder="e.g., itsociety@university.edu">
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="mTitle"></div>
+<div id="toast" class="toast hidden" role="status"></div>
 
-    <label>Password:</label>
-    <input type="password" id="password" placeholder="Enter password">
+<script>
+(function(){
+var DOCS=["Request letter","Venue reservation","Program flow","Budget proposal"];
+var STATUSES=["Pending","For Revision","Approved","Rejected"];
+var ACCOUNTS={student:{email:"itsociety@university.edu",pass:"student123",org:"IT Society"},admin:{email:"saep@university.edu",pass:"admin123",org:"SAEP"},vpsas:{email:"vpsas@university.edu",pass:"vpsas123",org:"VP SAS"},vpaa:{email:"vpaa@university.edu",pass:"vpaa123",org:"VP AA"}};
+var KEY="saep-events-v3";var STAGES=["SAEP","VP SAS","VP AA"];var ROLES={admin:{stage:0,short:"SAEP staff",label:"SAEP"},vpsas:{stage:1,short:"VP SAS",label:"VP for Student Affairs and Services"},vpaa:{stage:2,short:"VP AA",label:"VP for Academic Affairs"}};function stg(e){return e.stage||0}function canAct(e){return !!(me&&ROLES[me.role]&&e.status==="Pending"&&stg(e)===ROLES[me.role].stage)}
+var $=function(id){return document.getElementById(id)};
+var me=null,events=[],filterStatus="",files={};
 
-    <button class="action-btn" onclick="loginUser()">Login</button>
-    <p id="loginMessage" class="message"></p>
-  </section>
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
+function daysUntil(s){return Math.round((parse(s)-today())/86400000)}
+function addDays(n){var d=today();d.setDate(d.getDate()+n);return ymd(d)}
+function fmt(s){return parse(s).toLocaleDateString("en-PH",{month:"short",day:"numeric",year:"numeric"})}
+function stamp(){return new Date().toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
 
-  <!-- SCREEN 2: STUDENT EVENT REQUEST FORM -->
-  <section id="studentSection" class="card hidden">
-    <h2>Submit Event Request</h2>
-    <p class="note">University Policy: Event requests must be submitted at least <b>14 days (2 weeks)</b> before the scheduled event date.</p>
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){events=JSON.parse(raw);return}}catch(e){}
+  var all=DOCS.slice();
+  events=[
+    {id:1,owner:"cs@university.edu",org:"Computer Science Society",title:"Web Dev Bootcamp",type:"On-Campus",date:addDays(21),submitted:Date.now()-86400000*3,docs:all,stage:1,status:"Pending",remarks:"",history:["Submitted","Approved by SAEP"]},
+    {id:2,owner:"marketing@university.edu",org:"Junior Marketing Assoc.",title:"Industry Field Trip",type:"Off-Campus",date:addDays(45),submitted:Date.now()-86400000*9,docs:all,status:"Approved",remarks:"All documents complete.",history:["Submitted","Approved"]},
+    {id:3,owner:"itsociety@university.edu",org:"IT Society",title:"Cybersecurity Talk",type:"On-Campus",date:addDays(30),submitted:Date.now()-86400000*5,docs:all,status:"For Revision",remarks:"Budget proposal is missing the venue fee line item.",history:["Submitted","Marked For Revision"]},
+    {id:4,owner:"nursing@university.edu",org:"Nursing Guild",title:"Community Health Outreach",type:"Off-Campus",date:addDays(40),submitted:Date.now()-86400000*7,docs:all,stage:2,status:"Pending",remarks:"",history:["Submitted","Approved by SAEP","Approved by VP SAS"]},
+    {id:5,owner:"engg@university.edu",org:"Engineering Council",title:"Tech Expo 2027",type:"On-Campus",date:addDays(60),submitted:Date.now()-86400000*12,docs:all,stage:2,status:"Approved",remarks:"Final approval granted.",history:["Submitted","Approved by SAEP","Approved by VP SAS","Approved by VP AA"]}
+  ];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(events))}catch(e){}}
+function toast(t){var el=$("toast");el.textContent=t;el.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.add("hidden")},2600)}
 
-    <label>Organization Name:</label>
-    <input type="text" id="orgName" placeholder="e.g., IT Society">
+/* ---------- navigation ---------- */
+function show(id){["login","student","admin"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
+function enter(){
+  $("who").classList.remove("hidden");
+  $("whoText").textContent=(ROLES[me.role]?ROLES[me.role].short+": ":"")+me.email;if(ROLES[me.role])$("adminTitle").textContent=ROLES[me.role].label+" dashboard";
+  if(ROLES[me.role]){show("admin");renderAdmin()}
+  else{show("student");$("orgName").value=me.org;buildDocs();setDateMin();tab("new");renderMine()}
+}
+$("loginBtn").onclick=function(){
+  var role=$("role").value,email=$("user").value.trim().toLowerCase(),pw=$("pass").value,m=$("loginMsg");
+  if(!email||!pw){m.textContent="Enter your email and password.";return}
+  var acc=ACCOUNTS[role];
+  var ok=(email===acc.email&&pw===acc.pass);
+  if(!ok){m.textContent="Email or password is incorrect for this role. Use a demo account below.";return}
+  m.textContent="";me={role:role,email:email,org:acc.org};$("pass").value="";enter();
+};
+$("pass").onkeydown=function(e){if(e.key==="Enter")$("loginBtn").click()};
+$("logout").onclick=function(){me=null;files={};$("who").classList.add("hidden");$("user").value="";show("login");closeModal()};
+document.querySelector(".demo").onclick=function(e){var r=e.target.getAttribute("data-fill");if(!r)return;$("role").value=r;$("user").value=ACCOUNTS[r].email;$("pass").value=ACCOUNTS[r].pass};
 
-    <label>Event Title:</label>
-    <input type="text" id="eventTitle" placeholder="e.g., Web Development Seminar">
+/* ---------- student ---------- */
+function tab(w){
+  var n=w==="new";
+  $("paneNew").classList.toggle("hidden",!n);$("paneMine").classList.toggle("hidden",n);
+  $("tabNew").setAttribute("aria-selected",n);$("tabMine").setAttribute("aria-selected",!n);
+}
+$("tabNew").onclick=function(){tab("new")};
+$("tabMine").onclick=function(){tab("mine");renderMine()};
+function buildDocs(){
+  files={};
+  $("docs").innerHTML=DOCS.map(function(d,i){return '<div class="doc" id="doc'+i+'"><span class="tick">○</span><span class="n">'+d+'</span><input type="file" data-i="'+i+'" aria-label="'+d+'"></div>'}).join("");
+  updateDocHint();
+}
+$("docs").onchange=function(e){
+  var i=e.target.getAttribute("data-i");if(i===null)return;
+  var f=e.target.files[0];
+  if(f){files[i]=f.name}else{delete files[i]}
+  var row=$("doc"+i);row.classList.toggle("done",!!f);row.querySelector(".tick").textContent=f?"✓":"○";
+  updateDocHint();
+};
+function updateDocHint(){var n=Object.keys(files).length;$("docHint").textContent=n+" of "+DOCS.length+" documents attached."}
+function setDateMin(){var min=addDays(14);$("eventDate").min=min;$("dateHint").textContent="Earliest allowed date: "+fmt(min)+"."}
+$("eventDate").onchange=function(){
+  var v=$("eventDate").value,h=$("dateHint");
+  if(!v){return}
+  var d=daysUntil(v);
+  if(d<14){h.className="hint err";h.textContent=d+" days from today. Pick "+fmt(addDays(14))+" or later."}
+  else{h.className="hint good";h.textContent=d+" days from today. This date meets the 14-day policy."}
+};
+$("submitBtn").onclick=function(){
+  var org=$("orgName").value.trim(),title=$("eventTitle").value.trim(),type=$("eventType").value,date=$("eventDate").value,m=$("formMsg");
+  m.className="msg err";
+  if(!org||!title||!date){m.textContent="Fill in the organization, event title and event date.";return}
+  var d=daysUntil(date);
+  if(d<14){m.textContent="Blocked: requests must be submitted at least 14 days before the event ("+d+" days left).";return}
+  var missing=DOCS.filter(function(_,i){return !files[i]});
+  if(missing.length){m.textContent="Attach all required documents. Missing: "+missing.join(", ")+".";return}
+  events.push({id:Date.now(),owner:me.email,org:org,title:title,type:type,date:date,submitted:Date.now(),docs:DOCS.slice(),stage:0,status:"Pending",remarks:"",history:["Submitted"]});
+  save();
+  m.className="msg good";m.textContent="Request submitted. SAEP will review it.";
+  $("eventTitle").value="";$("eventDate").value="";$("dateHint").className="hint";setDateMin();buildDocs();renderMine();
+  toast("Request submitted");
+};
+function mine(){return events.filter(function(e){return e.owner===me.email}).sort(function(a,b){return b.submitted-a.submitted})}
+function renderMine(){
+  var list=mine();$("mineCount").textContent=list.length?"("+list.length+")":"";
+  if(!list.length){$("mineList").innerHTML='<div class="empty">No requests yet. Use New request to submit your first one.</div>';return}
+  $("mineList").innerHTML=list.map(function(e){
+    var step=stg(e);
+    var labels=STAGES;
+    var steps=labels.map(function(l,i){var on=e.status==="Approved"||i<step||(i===step&&e.status!=="Rejected");return '<span class="'+(on?"on":"")+'">'+l+'</span>'}).join("");
+    return '<div class="req"><h3>'+esc(e.title)+' <span class="pill s-'+e.status+'">'+e.status+'</span>'+(e.status==="Pending"||e.status==="For Revision"?' <span class="hint">at '+STAGES[stg(e)]+'</span>':'')+'</h3>'+
+      '<div class="hint">'+esc(e.org)+' · '+e.type+' · '+fmt(e.date)+'</div>'+
+      '<div class="steps">'+steps+'</div>'+
+      (e.remarks?'<div class="remark"><b>SAEP remarks:</b> '+esc(e.remarks)+'</div>':'')+
+      '<div class="row-actions">'+
+      (e.status==="For Revision"?'<button class="btn sm ok" data-act="resubmit" data-id="'+e.id+'">Resubmit for review</button>':'')+
+      (e.status==="Pending"||e.status==="For Revision"?'<button class="btn sm bad" data-act="withdraw" data-id="'+e.id+'">Withdraw</button>':'')+
+      '</div></div>';
+  }).join("");
+}
+$("mineList").onclick=function(e){
+  var a=e.target.getAttribute("data-act");if(!a)return;
+  var id=+e.target.getAttribute("data-id"),ev=events.filter(function(x){return x.id===id})[0];if(!ev)return;
+  if(a==="resubmit"){ev.status="Pending";ev.history.push("Resubmitted");toast("Resubmitted for review")}
+  if(a==="withdraw"){
+    if(e.target.getAttribute("data-sure")!=="1"){e.target.setAttribute("data-sure","1");e.target.textContent="Tap again to withdraw";return}
+    events=events.filter(function(x){return x.id!==id});toast("Request withdrawn")
+  }
+  save();renderMine();
+};
 
-    <label>Event Type:</label>
-    <select id="eventType">
-      <option value="On-Campus">On-Campus</option>
-      <option value="Off-Campus">Off-Campus</option>
-    </select>
+/* ---------- admin ---------- */
+function renderAdmin(){
+  var counts={};STATUSES.forEach(function(s){counts[s]=0});events.forEach(function(e){counts[e.status]++});
+  $("stats").innerHTML='<button class="stat'+(filterStatus==="__mine"?" on":"")+'" data-s="__mine"><b>'+events.filter(canAct).length+'</b><span>Awaiting your action</span></button><button class="stat'+(filterStatus===""?" on":"")+'" data-s=""><b>'+events.length+'</b><span>All requests</span></button>'+
+    STATUSES.map(function(s){return '<button class="stat'+(filterStatus===s?" on":"")+'" data-s="'+s+'"><b>'+counts[s]+'</b><span>'+s+'</span></button>'}).join("");
+  var q=$("search").value.toLowerCase(),t=$("fType").value,sort=$("fSort").value;
+  var list=events.filter(function(e){
+    return (!filterStatus||(filterStatus==="__mine"?canAct(e):e.status===filterStatus))&&(!t||e.type===t)&&(e.org+" "+e.title).toLowerCase().indexOf(q)>-1;
+  });
+  list.sort(function(a,b){
+    if(sort==="date")return parse(a.date)-parse(b.date);
+    if(sort==="org")return a.org.localeCompare(b.org);
+    return b.submitted-a.submitted;
+  });
+  $("rows").innerHTML=list.length?list.map(function(e){
+    var d=daysUntil(e.date);
+    return '<tr><td>'+esc(e.org)+'</td><td>'+esc(e.title)+'</td><td>'+e.type+'</td><td>'+fmt(e.date)+'<div class="hint">'+(d<0?"Past":d+" days away")+'</div></td>'+
+      '<td><span class="pill s-'+e.status+'">'+e.status+'</span></td><td>'+(e.status==="Approved"?"Done":STAGES[stg(e)])+'</td><td><button class="btn sm'+(canAct(e)?'':' ghost')+'" data-open="'+e.id+'"'+(canAct(e)?'':' style="color:var(--ink)"')+'>'+(canAct(e)?'Review':'View')+'</button></td></tr>';
+  }).join(""):'<tr><td colspan="7" class="empty">No requests match these filters.</td></tr>';
+}
+$("stats").onclick=function(e){var b=e.target.closest("[data-s]");if(!b)return;filterStatus=b.getAttribute("data-s");renderAdmin()};
+["search","fType","fSort"].forEach(function(id){$(id).oninput=renderAdmin});
+$("rows").onclick=function(e){var id=e.target.getAttribute("data-open");if(id)openModal(+id)};
 
-    <label>Scheduled Event Date:</label>
-    <input type="date" id="eventDate">
+function openModal(id){
+  var ev=events.filter(function(x){return x.id===id})[0];if(!ev)return;
+  var m=$("modal");
+  m.innerHTML='<div class="card"><h2 id="mTitle">'+esc(ev.title)+'</h2>'+
+    '<div class="hint">'+esc(ev.org)+' · '+ev.type+' · '+fmt(ev.date)+' · submitted '+new Date(ev.submitted).toLocaleDateString("en-PH")+'</div>'+
+    '<p><b>Documents:</b> '+ev.docs.map(esc).join(", ")+'</p>'+
+    '<p><b>Current status:</b> <span class="pill s-'+ev.status+'">'+ev.status+'</span>'+(ev.status==="Approved"?'':' <span class="hint">at '+STAGES[stg(ev)]+'</span>')+'</p>'+
+    (canAct(ev)?'<label for="mStatus">Your decision</label><select id="mStatus"><option value="Approve">Approve'+(stg(ev)>=2?' (final approval)':' and forward to '+STAGES[stg(ev)+1])+'</option><option>For Revision</option><option>Rejected</option></select>':'<p class="hint">View only: this request is not waiting on you.</p>')+
+    (canAct(ev)?'<label for="mRemarks">Remarks for the organization</label><textarea id="mRemarks" rows="3" placeholder="Required for For Revision and Rejected">'+esc(ev.remarks)+'</textarea>':(ev.remarks?'<p><b>Remarks:</b> '+esc(ev.remarks)+'</p>':''))+
+    '<p class="msg err" id="mMsg" role="alert"></p>'+
+    '<b style="font-size:13px">History</b><ul class="hist">'+ev.history.map(function(h){return '<li>'+esc(h)+'</li>'}).join("")+'</ul>'+
+    '<div class="row-actions">'+(canAct(ev)?'<button class="btn ok" id="mSave">Save decision</button>':'')+'<button class="btn ghost" id="mClose" style="color:var(--ink)">Close</button></div></div>';
+  m.classList.remove("hidden");if(canAct(ev))$("mStatus").focus();
+  $("mClose").onclick=closeModal;
+  if($("mSave"))$("mSave").onclick=function(){
+    var s=$("mStatus").value,r=$("mRemarks").value.trim();
+    if((s==="For Revision"||s==="Rejected")&&!r){$("mMsg").textContent="Add a remark so the organization knows what to fix.";return}
+    var who=STAGES[stg(ev)];if(s==="Approve"){ev.history.push("Approved by "+who+" ("+stamp()+")");if(stg(ev)>=2){ev.status="Approved"}else{ev.stage=stg(ev)+1}}else{ev.history.push((s==="For Revision"?"Returned for revision":"Rejected")+" by "+who+" ("+stamp()+")");ev.status=s}
+    ev.remarks=r;save();closeModal();renderAdmin();toast(s==="Approve"?"Approved":"Marked "+s);
+  };
+}
+function closeModal(){$("modal").classList.add("hidden");$("modal").innerHTML=""}
+$("modal").onclick=function(e){if(e.target===$("modal"))closeModal()};
+document.onkeydown=function(e){if(e.key==="Escape")closeModal()};
 
-    <label>Upload Required Documents (Request Letter, Venue Reservation, Program Flow, Budget Proposal):</label>
-    <input type="file" id="eventFiles" multiple>
-
-    <button class="action-btn" onclick="submitEvent()">Submit Request</button>
-    <p id="formMessage" class="message"></p>
-  </section>
-
-  <!-- SCREEN 3: SAEP ADMIN MONITORING TABLE -->
-  <section id="adminSection" class="card hidden">
-    <h2>SAEP Event Monitoring Dashboard</h2>
-
-    <label>Search Event or Organization:</label>
-    <input type="text" id="searchInput" onkeyup="filterEvents()" placeholder="Type to search...">
-
-    <table>
-      <thead>
-        <tr>
-          <th>Organization</th>
-          <th>Event Title</th>
-          <th>Type</th>
-          <th>Event Date</th>
-          <th>Status</th>
-          <th>Update Status</th>
-        </tr>
-      </thead>
-      <tbody id="eventTableBody">
-        <!-- Rows will be added here by JavaScript -->
-      </tbody>
-    </table>
-  </section>
-
-  <script>
-    // Sample starting data (acts like a temporary database)
-    let eventsList = [
-      {
-        org: "Computer Science Society",
-        title: "Web Dev Bootcamp",
-        type: "On-Campus",
-        date: "2026-12-28",
-        status: "Pending"
-      },
-      {
-        org: "Junior Marketing Assoc.",
-        title: "Industry Field Trip",
-        type: "Off-Campus",
-        date: "2027-01-10",
-        status: "Approved"
-      }
-    ];
-
-    // Function 1: Switch between Login, Student, and Admin screens
-    function showSection(sectionId) {
-      document.getElementById("loginSection").classList.add("hidden");
-      document.getElementById("studentSection").classList.add("hidden");
-      document.getElementById("adminSection").classList.add("hidden");
-
-      document.getElementById(sectionId).classList.remove("hidden");
-
-      if (sectionId === "adminSection") {
-        displayEvents();
-      }
-    }
-
-    // Function 2: Simple Login Check
-    function loginUser() {
-      let role = document.getElementById("userRole").value;
-      let username = document.getElementById("username").value;
-
-      if (username === "") {
-        document.getElementById("loginMessage").style.color = "red";
-        document.getElementById("loginMessage").innerText = "Please enter your username.";
-        return;
-      }
-
-      document.getElementById("loginMessage").innerText = "";
-      if (role === "student") {
-        showSection("studentSection");
-      } else {
-        showSection("adminSection");
-      }
-    }
-
-    // Function 3: Submit Event with 14-Day (Two-Week) Deadline Check
-    function submitEvent() {
-      let org = document.getElementById("orgName").value;
-      let title = document.getElementById("eventTitle").value;
-      let type = document.getElementById("eventType").value;
-      let eventDateValue = document.getElementById("eventDate").value;
-      let msg = document.getElementById("formMessage");
-
-      // Check if fields are empty
-      if (org === "" || title === "" || eventDateValue === "") {
-        msg.style.color = "red";
-        msg.innerText = "Error: Please fill in all required fields.";
-        return;
-      }
-
-      // Calculate days between today and the scheduled event date
-      let today = new Date();
-      let chosenDate = new Date(eventDateValue);
-      let timeDiff = chosenDate - today;
-      let daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
-
-      // Enforce the 14-day university policy
-      if (daysDiff < 14) {
-        msg.style.color = "red";
-        msg.innerText = "Blocked: Submissions must be at least 14 days before the event (" + daysDiff + " days left).";
-        return;
-      }
-
-      // Add new event to the list
-      eventsList.push({
-        org: org,
-        title: title,
-        type: type,
-        date: eventDateValue,
-        status: "Pending"
-      });
-
-      msg.style.color = "green";
-      msg.innerText = "Success! Event request submitted for SAEP review.";
-
-      // Clear form inputs
-      document.getElementById("orgName").value = "";
-      document.getElementById("eventTitle").value = "";
-      document.getElementById("eventDate").value = "";
-    }
-
-    // Function 4: Show all events in the SAEP Admin Table
-    function displayEvents() {
-      let tableBody = document.getElementById("eventTableBody");
-      tableBody.innerHTML = "";
-
-      for (let i = 0; i < eventsList.length; i++) {
-        let item = eventsList[i];
-        let row = `
-          <tr>
-            <td>${item.org}</td>
-            <td>${item.title}</td>
-            <td>${item.type}</td>
-            <td>${item.date}</td>
-            <td><b>${item.status}</b></td>
-            <td>
-              <select onchange="updateStatus(${i}, this.value)">
-                <option value="Pending" ${item.status === "Pending" ? "selected" : ""}>Pending</option>
-                <option value="For Revision" ${item.status === "For Revision" ? "selected" : ""}>For Revision</option>
-                <option value="Approved" ${item.status === "Approved" ? "selected" : ""}>Approved</option>
-                <option value="Rejected" ${item.status === "Rejected" ? "selected" : ""}>Rejected</option>
-              </select>
-            </td>
-          </tr>
-        `;
-        tableBody.innerHTML += row;
-      }
-    }
-
-    // Function 5: Update Event Status
-    function updateStatus(index, newStatus) {
-      eventsList[index].status = newStatus;
-      displayEvents();
-    }
-
-    // Function 6: Search / Filter Events
-    function filterEvents() {
-      let searchText = document.getElementById("searchInput").value.toLowerCase();
-      let rows = document.getElementById("eventTableBody").getElementsByTagName("tr");
-
-      for (let i = 0; i < rows.length; i++) {
-        let rowText = rows[i].innerText.toLowerCase();
-        if (rowText.includes(searchText)) {
-          rows[i].style.display = "";
-        } else {
-          rows[i].style.display = "none";
-        }
-      }
-    }
-  </script>
+load();
+})();
+</script>
 </body>
 </html>
