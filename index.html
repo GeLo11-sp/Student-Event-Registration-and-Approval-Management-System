@@ -80,7 +80,7 @@ th[data-sort]{cursor:pointer;user-select:none}
 <body>
 <div class="wrap">
 <header class="top">
-  <div><h1>SAEP Event Registration</h1><p>Student Affairs and External Programs (Group 1 - IT3-2)</p></div>
+  <div><h1>SAEP Event Registration</h1></div>
   <div class="who hidden" id="who"><span id="whoText"></span><button class="btn ghost sm" id="logout">Log out</button></div>
 </header>
 
@@ -90,12 +90,11 @@ th[data-sort]{cursor:pointer;user-select:none}
   <label for="role">Role</label>
   <select id="role"><option value="student">Student organization</option><option value="admin">SAEP staff / admin</option><option value="vpsas">VP for Student Affairs and Services (VP SAS)</option><option value="vpaa">VP for Academic Affairs (VP AA)</option></select>
   <label for="user">Email</label>
-  <input id="user" type="email" autocomplete="username" placeholder="itsociety@university.edu">
+  <input id="user" type="email" autocomplete="username" placeholder="Enter your email">
   <label for="pass">Password</label>
   <input id="pass" type="password" autocomplete="current-password" placeholder="Enter password">
   <button class="btn" id="loginBtn" style="margin-top:16px">Log in</button>
   <p class="msg err" id="loginMsg" role="alert"></p>
-  <div class="demo">Demo accounts: <button data-fill="student">Student org</button> · <button data-fill="admin">SAEP</button> · <button data-fill="vpsas">VP SAS</button> · <button data-fill="vpaa">VP AA</button></div>
 </section>
 
 <!-- STUDENT -->
@@ -151,7 +150,7 @@ th[data-sort]{cursor:pointer;user-select:none}
 var DOCS=["Request letter","Venue reservation","Program flow","Budget proposal"];
 var STATUSES=["Pending","For Revision","Approved","Rejected"];
 var ACCOUNTS={student:{email:"itsociety@university.edu",pass:"student123",org:"IT Society"},admin:{email:"saep@university.edu",pass:"admin123",org:"SAEP"},vpsas:{email:"vpsas@university.edu",pass:"vpsas123",org:"VP SAS"},vpaa:{email:"vpaa@university.edu",pass:"vpaa123",org:"VP AA"}};
-var KEY="saep-events-v3";var STAGES=["SAEP","VP SAS","VP AA"];var ROLES={admin:{stage:0,short:"SAEP staff",label:"SAEP"},vpsas:{stage:1,short:"VP SAS",label:"VP for Student Affairs and Services"},vpaa:{stage:2,short:"VP AA",label:"VP for Academic Affairs"}};function stg(e){return e.stage||0}function canAct(e){return !!(me&&ROLES[me.role]&&e.status==="Pending"&&stg(e)===ROLES[me.role].stage)}
+var KEY="saep-events-v4";var STAGES=["SAEP","VP SAS","VP AA"];var ROLES={admin:{stage:0,short:"SAEP staff",label:"SAEP"},vpsas:{stage:1,short:"VP SAS",label:"VP for Student Affairs and Services"},vpaa:{stage:2,short:"VP AA",label:"VP for Academic Affairs"}};function stg(e){return e.stage||0}function canAct(e){return !!(me&&ROLES[me.role]&&e.status==="Pending"&&stg(e)===ROLES[me.role].stage)}
 var $=function(id){return document.getElementById(id)};
 var me=null,events=[],filterStatus="",files={};
 
@@ -166,14 +165,7 @@ function stamp(){return new Date().toLocaleString("en-PH",{month:"short",day:"nu
 
 function load(){
   try{var raw=localStorage.getItem(KEY);if(raw){events=JSON.parse(raw);return}}catch(e){}
-  var all=DOCS.slice();
-  events=[
-    {id:1,owner:"cs@university.edu",org:"Computer Science Society",title:"Web Dev Bootcamp",type:"On-Campus",date:addDays(21),submitted:Date.now()-86400000*3,docs:all,stage:1,status:"Pending",remarks:"",history:["Submitted","Approved by SAEP"]},
-    {id:2,owner:"marketing@university.edu",org:"Junior Marketing Assoc.",title:"Industry Field Trip",type:"Off-Campus",date:addDays(45),submitted:Date.now()-86400000*9,docs:all,status:"Approved",remarks:"All documents complete.",history:["Submitted","Approved"]},
-    {id:3,owner:"itsociety@university.edu",org:"IT Society",title:"Cybersecurity Talk",type:"On-Campus",date:addDays(30),submitted:Date.now()-86400000*5,docs:all,status:"For Revision",remarks:"Budget proposal is missing the venue fee line item.",history:["Submitted","Marked For Revision"]},
-    {id:4,owner:"nursing@university.edu",org:"Nursing Guild",title:"Community Health Outreach",type:"Off-Campus",date:addDays(40),submitted:Date.now()-86400000*7,docs:all,stage:2,status:"Pending",remarks:"",history:["Submitted","Approved by SAEP","Approved by VP SAS"]},
-    {id:5,owner:"engg@university.edu",org:"Engineering Council",title:"Tech Expo 2027",type:"On-Campus",date:addDays(60),submitted:Date.now()-86400000*12,docs:all,stage:2,status:"Approved",remarks:"Final approval granted.",history:["Submitted","Approved by SAEP","Approved by VP SAS","Approved by VP AA"]}
-  ];
+  events=[];
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(events))}catch(e){}}
 function toast(t){var el=$("toast");el.textContent=t;el.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.add("hidden")},2600)}
@@ -191,12 +183,11 @@ $("loginBtn").onclick=function(){
   if(!email||!pw){m.textContent="Enter your email and password.";return}
   var acc=ACCOUNTS[role];
   var ok=(email===acc.email&&pw===acc.pass);
-  if(!ok){m.textContent="Email or password is incorrect for this role. Use a demo account below.";return}
+  if(!ok){m.textContent="Email or password is incorrect for this role.";return}
   m.textContent="";me={role:role,email:email,org:acc.org};$("pass").value="";enter();
 };
 $("pass").onkeydown=function(e){if(e.key==="Enter")$("loginBtn").click()};
 $("logout").onclick=function(){me=null;files={};$("who").classList.add("hidden");$("user").value="";show("login");closeModal()};
-document.querySelector(".demo").onclick=function(e){var r=e.target.getAttribute("data-fill");if(!r)return;$("role").value=r;$("user").value=ACCOUNTS[r].email;$("pass").value=ACCOUNTS[r].pass};
 
 /* ---------- student ---------- */
 function tab(w){
