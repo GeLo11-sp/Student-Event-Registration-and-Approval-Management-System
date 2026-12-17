@@ -4,32 +4,32 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SAEP Event Registration</title>
-<meta name="claude:search" content="A university event request system for Student Affairs and External Programs. Student organizations log in, submit event requests with required documents under a 14-day rule, and track status; SAEP staff review, filter, comment on and approve or reject requests. Similar to a small approvals tracker.">
+<meta name="claude:search" content="A university event request system for Student Affairs and External Programs. Student organizations log in, submit event requests with required documents under a 14-day rule, and track status; SAEP, VP SAS and VP AA review in sequence and approve, return or reject requests. Similar to a small approvals tracker.">
 <style>
-:root{--bg:#f3f5f9;--card:#fff;--ink:#1b2333;--mute:#5b6577;--line:#dde2ec;--brand:#1e3a8a;--brand2:#2563eb;--ok:#15803d;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--pend:#334155;--pendbg:#e2e8f0;--rev:#9a3412;--revbg:#ffedd5}
+:root{--bg:#f3f5f9;--card:#fff;--ink:#1b2333;--mute:#5b6577;--line:#dde2ec;--brand:#1e3a8a;--brand2:#2563eb;--onbrand:#fff;--ok:#15803d;--okbg:#dcfce7;--warn:#92400e;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--pend:#334155;--pendbg:#e2e8f0;--rev:#9a3412;--revbg:#ffedd5}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#182033;--ink:#e8ecf5;--mute:#9aa6bd;--line:#2a3550;--brand:#93b4ff;--brand2:#3b82f6;--ok:#86efac;--okbg:#14351f;--warn:#fcd34d;--warnbg:#3a2f0b;--bad:#fca5a5;--badbg:#3f1717;--pend:#cbd5e1;--pendbg:#26314a;--rev:#fdba74;--revbg:#3b2210}}
-:root[data-theme="dark"]{--bg:#0f1420;--card:#182033;--ink:#e8ecf5;--mute:#9aa6bd;--line:#2a3550;--brand:#93b4ff;--brand2:#3b82f6;--ok:#86efac;--okbg:#14351f;--warn:#fcd34d;--warnbg:#3a2f0b;--bad:#fca5a5;--badbg:#3f1717;--pend:#cbd5e1;--pendbg:#26314a;--rev:#fdba74;--revbg:#3b2210}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#182033;--ink:#e8ecf5;--mute:#9aa6bd;--line:#2a3550;--brand:#93b4ff;--brand2:#3b82f6;--onbrand:#0f1420;--ok:#86efac;--okbg:#14351f;--warn:#fcd34d;--warnbg:#3a2f0b;--bad:#fca5a5;--badbg:#3f1717;--pend:#cbd5e1;--pendbg:#26314a;--rev:#fdba74;--revbg:#3b2210}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#182033;--ink:#e8ecf5;--mute:#9aa6bd;--line:#2a3550;--brand:#93b4ff;--brand2:#3b82f6;--onbrand:#0f1420;--ok:#86efac;--okbg:#14351f;--warn:#fcd34d;--warnbg:#3a2f0b;--bad:#fca5a5;--badbg:#3f1717;--pend:#cbd5e1;--pendbg:#26314a;--rev:#fdba74;--revbg:#3b2210}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Arial,sans-serif}
 .wrap{max-width:980px;margin:0 auto;padding:16px}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--brand);color:#fff;padding:14px 18px;border-radius:10px}
-:root[data-theme="dark"] header.top,:root:not([data-theme="light"]) header.top{color:#0f1420}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--brand);color:var(--onbrand);padding:14px 18px;border-radius:10px}
 header.top h1{margin:0;font-size:19px}
-header.top p{margin:2px 0 0;font-size:13px;opacity:.85}
 .who{display:flex;align-items:center;gap:10px;font-size:13px}
 button{font:inherit;cursor:pointer}
 .btn{border:0;border-radius:6px;padding:9px 16px;font-weight:600;background:var(--brand2);color:#fff}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:transparent;color:inherit;border:1px solid currentColor}
 .btn.ok{background:#15803d}.btn.bad{background:#b91c1c}.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 :focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-top:16px}
 .card h2{margin:0 0 12px;font-size:18px;color:var(--brand)}
 .hidden{display:none!important}
 label{display:block;margin-top:12px;font-weight:600;font-size:14px}
 input,select,textarea{width:100%;margin-top:5px;padding:9px;border:1px solid var(--line);border-radius:6px;font:inherit;background:var(--bg);color:var(--ink)}
+input[readonly]{opacity:.75;cursor:not-allowed}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
 @media(max-width:640px){.grid2{grid-template-columns:1fr}}
 .tabs{display:flex;gap:6px;margin-top:16px;border-bottom:2px solid var(--line)}
@@ -56,11 +56,9 @@ input,select,textarea{width:100%;margin-top:5px;padding:9px;border:1px solid var
 table{width:100%;border-collapse:collapse;margin-top:12px;min-width:640px}
 th,td{padding:9px 8px;text-align:left;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--mute);font-size:13px}
-th[data-sort]{cursor:pointer;user-select:none}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
 .s-Pending{background:var(--pendbg);color:var(--pend)}.s-Approved{background:var(--okbg);color:var(--ok)}
-.s-Rejected{background:var(--badbg);color:var(--bad)}.s-For\ Revision{background:var(--revbg);color:var(--rev)}
-.late{color:var(--bad);font-size:12px;font-weight:600}
+.s-Rejected{background:var(--badbg);color:var(--bad)}.s-For-Revision{background:var(--revbg);color:var(--rev)}
 .empty{text-align:center;color:var(--mute);padding:28px 8px}
 .req{border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:12px}
 .req h3{margin:0 0 4px;font-size:16px}
@@ -73,8 +71,6 @@ th[data-sort]{cursor:pointer;user-select:none}
 .modal .card{margin:0;max-width:560px;width:100%;max-height:90vh;overflow:auto}
 .hist{font-size:13px;color:var(--mute);padding-left:18px}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1b2333;color:#fff;padding:10px 18px;border-radius:8px;z-index:30;font-size:14px;max-width:90vw}
-.demo{font-size:13px;color:var(--mute);margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
-.demo button{background:none;border:0;color:var(--brand2);text-decoration:underline;padding:0}
 </style>
 </head>
 <body>
@@ -84,7 +80,6 @@ th[data-sort]{cursor:pointer;user-select:none}
   <div class="who hidden" id="who"><span id="whoText"></span><button class="btn ghost sm" id="logout">Log out</button></div>
 </header>
 
-<!-- LOGIN -->
 <section id="login" class="card" style="max-width:440px;margin-left:auto;margin-right:auto">
   <h2>Log in</h2>
   <label for="role">Role</label>
@@ -97,7 +92,6 @@ th[data-sort]{cursor:pointer;user-select:none}
   <p class="msg err" id="loginMsg" role="alert"></p>
 </section>
 
-<!-- STUDENT -->
 <section id="student" class="hidden">
   <div class="tabs" role="tablist">
     <button role="tab" id="tabNew" aria-selected="true">New request</button>
@@ -107,10 +101,10 @@ th[data-sort]{cursor:pointer;user-select:none}
     <h2>Submit event request</h2>
     <p class="note">University policy: submit at least <b>14 days (2 weeks)</b> before the event date.</p>
     <div class="grid2">
-      <div><label for="orgName">Organization name</label><input id="orgName"></div>
-      <div><label for="eventTitle">Event title</label><input id="eventTitle" placeholder="e.g., Web Development Seminar"></div>
+      <div><label for="orgName">Organization name</label><input id="orgName" readonly></div>
+      <div><label for="eventTitle">Event title</label><input id="eventTitle" maxlength="100" placeholder="e.g., Web Development Seminar"></div>
       <div><label for="eventType">Event type</label><select id="eventType"><option>On-Campus</option><option>Off-Campus</option></select></div>
-      <div><label for="eventDate">Scheduled event date</label><input type="date" id="eventDate"><div class="hint" id="dateHint">Earliest allowed date is shown once you open the picker.</div></div>
+      <div><label for="eventDate">Scheduled event date</label><input type="date" id="eventDate"><div class="hint" id="dateHint"></div></div>
     </div>
     <label>Required documents</label>
     <div class="docs" id="docs"></div>
@@ -124,7 +118,6 @@ th[data-sort]{cursor:pointer;user-select:none}
   </div>
 </section>
 
-<!-- ADMIN -->
 <section id="admin" class="hidden">
   <div class="card">
     <h2 id="adminTitle">SAEP monitoring dashboard</h2>
@@ -150,11 +143,15 @@ th[data-sort]{cursor:pointer;user-select:none}
 var DOCS=["Request letter","Venue reservation","Program flow","Budget proposal"];
 var STATUSES=["Pending","For Revision","Approved","Rejected"];
 var ACCOUNTS={student:{email:"itsociety@university.edu",pass:"student123",org:"IT Society"},admin:{email:"saep@university.edu",pass:"admin123",org:"SAEP"},vpsas:{email:"vpsas@university.edu",pass:"vpsas123",org:"VP SAS"},vpaa:{email:"vpaa@university.edu",pass:"vpaa123",org:"VP AA"}};
-var KEY="saep-events-v4";var STAGES=["SAEP","VP SAS","VP AA"];var ROLES={admin:{stage:0,short:"SAEP staff",label:"SAEP"},vpsas:{stage:1,short:"VP SAS",label:"VP for Student Affairs and Services"},vpaa:{stage:2,short:"VP AA",label:"VP for Academic Affairs"}};function stg(e){return e.stage||0}function canAct(e){return !!(me&&ROLES[me.role]&&e.status==="Pending"&&stg(e)===ROLES[me.role].stage)}
+var KEY="saep-events-v4",STAGES=["SAEP","VP SAS","VP AA"],MAXMB=5,OKEXT=/\.(pdf|docx?|jpe?g|png)$/i;
+var ROLES={admin:{stage:0,short:"SAEP staff",label:"SAEP"},vpsas:{stage:1,short:"VP SAS",label:"VP for Student Affairs and Services"},vpaa:{stage:2,short:"VP AA",label:"VP for Academic Affairs"}};
+function stg(e){return e.stage||0}
+function canAct(e){return !!(me&&ROLES[me.role]&&e.status==="Pending"&&stg(e)===ROLES[me.role].stage)}
 var $=function(id){return document.getElementById(id)};
 var me=null,events=[],filterStatus="",files={};
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function slug(s){return String(s).replace(/\s+/g,"-")}
 function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
 function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
 function parse(s){var p=s.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
@@ -164,30 +161,39 @@ function fmt(s){return parse(s).toLocaleDateString("en-PH",{month:"short",day:"n
 function stamp(){return new Date().toLocaleString("en-PH",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}
 
 function load(){
-  try{var raw=localStorage.getItem(KEY);if(raw){events=JSON.parse(raw);return}}catch(e){}
-  events=[];
+  try{var raw=localStorage.getItem(KEY);events=raw?JSON.parse(raw):[];if(!Array.isArray(events))events=[]}catch(e){events=[]}
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(events))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(events))}catch(e){toast("Could not save: browser storage is unavailable")}}
 function toast(t){var el=$("toast");el.textContent=t;el.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.add("hidden")},2600)}
+function find(id){return events.filter(function(x){return x.id===id})[0]}
 
 /* ---------- navigation ---------- */
 function show(id){["login","student","admin"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
 function enter(){
+  load();
   $("who").classList.remove("hidden");
-  $("whoText").textContent=(ROLES[me.role]?ROLES[me.role].short+": ":"")+me.email;if(ROLES[me.role])$("adminTitle").textContent=ROLES[me.role].label+" dashboard";
-  if(ROLES[me.role]){show("admin");renderAdmin()}
+  $("whoText").textContent=(ROLES[me.role]?ROLES[me.role].short+": ":"")+me.email;
+  if(ROLES[me.role]){$("adminTitle").textContent=ROLES[me.role].label+" dashboard";filterStatus="__mine";show("admin");renderAdmin()}
   else{show("student");$("orgName").value=me.org;buildDocs();setDateMin();tab("new");renderMine()}
 }
 $("loginBtn").onclick=function(){
   var role=$("role").value,email=$("user").value.trim().toLowerCase(),pw=$("pass").value,m=$("loginMsg");
   if(!email||!pw){m.textContent="Enter your email and password.";return}
   var acc=ACCOUNTS[role];
-  var ok=(email===acc.email&&pw===acc.pass);
-  if(!ok){m.textContent="Email or password is incorrect for this role.";return}
+  if(!(email===acc.email&&pw===acc.pass)){m.textContent="Email or password is incorrect for this role.";return}
   m.textContent="";me={role:role,email:email,org:acc.org};$("pass").value="";enter();
 };
 $("pass").onkeydown=function(e){if(e.key==="Enter")$("loginBtn").click()};
-$("logout").onclick=function(){me=null;files={};$("who").classList.add("hidden");$("user").value="";show("login");closeModal()};
+$("logout").onclick=function(){
+  me=null;files={};filterStatus="";$("search").value="";$("fType").value="";$("fSort").value="submitted";
+  $("who").classList.add("hidden");$("user").value="";$("pass").value="";$("loginMsg").textContent="";show("login");closeModal();
+};
+/* keep every open tab/role in sync */
+window.addEventListener("storage",function(e){
+  if(e.key!==KEY||!me)return;
+  load();
+  if(ROLES[me.role]){renderAdmin()}else{renderMine()}
+});
 
 /* ---------- student ---------- */
 function tab(w){
@@ -196,40 +202,46 @@ function tab(w){
   $("tabNew").setAttribute("aria-selected",n);$("tabMine").setAttribute("aria-selected",!n);
 }
 $("tabNew").onclick=function(){tab("new")};
-$("tabMine").onclick=function(){tab("mine");renderMine()};
+$("tabMine").onclick=function(){load();tab("mine");renderMine()};
 function buildDocs(){
   files={};
-  $("docs").innerHTML=DOCS.map(function(d,i){return '<div class="doc" id="doc'+i+'"><span class="tick">○</span><span class="n">'+d+'</span><input type="file" data-i="'+i+'" aria-label="'+d+'"></div>'}).join("");
+  $("docs").innerHTML=DOCS.map(function(d,i){return '<div class="doc" id="doc'+i+'"><span class="tick">○</span><span class="n">'+d+'</span><input type="file" data-i="'+i+'" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" aria-label="'+d+'"></div>'}).join("");
   updateDocHint();
 }
 $("docs").onchange=function(e){
   var i=e.target.getAttribute("data-i");if(i===null)return;
-  var f=e.target.files[0];
+  var f=e.target.files[0],m=$("formMsg");
+  if(f&&!OKEXT.test(f.name)){m.className="msg err";m.textContent=f.name+": use PDF, Word or image files only.";e.target.value="";f=null}
+  else if(f&&f.size>MAXMB*1048576){m.className="msg err";m.textContent=f.name+" is larger than "+MAXMB+" MB.";e.target.value="";f=null}
+  else if(f){m.textContent=""}
   if(f){files[i]=f.name}else{delete files[i]}
   var row=$("doc"+i);row.classList.toggle("done",!!f);row.querySelector(".tick").textContent=f?"✓":"○";
   updateDocHint();
 };
-function updateDocHint(){var n=Object.keys(files).length;$("docHint").textContent=n+" of "+DOCS.length+" documents attached."}
-function setDateMin(){var min=addDays(14);$("eventDate").min=min;$("dateHint").textContent="Earliest allowed date: "+fmt(min)+"."}
+function updateDocHint(){var n=Object.keys(files).length;$("docHint").textContent=n+" of "+DOCS.length+" documents attached (PDF, Word or image, max "+MAXMB+" MB each)."}
+function setDateMin(){var min=addDays(14);$("eventDate").min=min;$("dateHint").className="hint";$("dateHint").textContent="Earliest allowed date: "+fmt(min)+"."}
 $("eventDate").onchange=function(){
   var v=$("eventDate").value,h=$("dateHint");
-  if(!v){return}
+  if(!v){setDateMin();return}
   var d=daysUntil(v);
   if(d<14){h.className="hint err";h.textContent=d+" days from today. Pick "+fmt(addDays(14))+" or later."}
   else{h.className="hint good";h.textContent=d+" days from today. This date meets the 14-day policy."}
 };
 $("submitBtn").onclick=function(){
-  var org=$("orgName").value.trim(),title=$("eventTitle").value.trim(),type=$("eventType").value,date=$("eventDate").value,m=$("formMsg");
+  var org=me.org,title=$("eventTitle").value.trim().replace(/\s+/g," "),type=$("eventType").value,date=$("eventDate").value,m=$("formMsg");
   m.className="msg err";
-  if(!org||!title||!date){m.textContent="Fill in the organization, event title and event date.";return}
+  if(!title||!date){m.textContent="Fill in the event title and event date.";return}
   var d=daysUntil(date);
   if(d<14){m.textContent="Blocked: requests must be submitted at least 14 days before the event ("+d+" days left).";return}
   var missing=DOCS.filter(function(_,i){return !files[i]});
   if(missing.length){m.textContent="Attach all required documents. Missing: "+missing.join(", ")+".";return}
-  events.push({id:Date.now(),owner:me.email,org:org,title:title,type:type,date:date,submitted:Date.now(),docs:DOCS.slice(),stage:0,status:"Pending",remarks:"",history:["Submitted"]});
+  load();
+  var dup=events.some(function(e){return e.owner===me.email&&e.title.toLowerCase()===title.toLowerCase()&&e.date===date&&e.status!=="Rejected"});
+  if(dup){m.textContent="You already have an active request with this title and date.";return}
+  events.push({id:Date.now(),owner:me.email,org:org,title:title,type:type,date:date,submitted:Date.now(),docs:DOCS.slice(),stage:0,status:"Pending",remarks:"",remarkBy:"",history:["Submitted ("+stamp()+")"]});
   save();
   m.className="msg good";m.textContent="Request submitted. SAEP will review it.";
-  $("eventTitle").value="";$("eventDate").value="";$("dateHint").className="hint";setDateMin();buildDocs();renderMine();
+  $("eventTitle").value="";$("eventDate").value="";setDateMin();buildDocs();renderMine();
   toast("Request submitted");
 };
 function mine(){return events.filter(function(e){return e.owner===me.email}).sort(function(a,b){return b.submitted-a.submitted})}
@@ -238,23 +250,33 @@ function renderMine(){
   if(!list.length){$("mineList").innerHTML='<div class="empty">No requests yet. Use New request to submit your first one.</div>';return}
   $("mineList").innerHTML=list.map(function(e){
     var step=stg(e);
-    var labels=STAGES;
-    var steps=labels.map(function(l,i){var on=e.status==="Approved"||i<step||(i===step&&e.status!=="Rejected");return '<span class="'+(on?"on":"")+'">'+l+'</span>'}).join("");
-    return '<div class="req"><h3>'+esc(e.title)+' <span class="pill s-'+e.status+'">'+e.status+'</span>'+(e.status==="Pending"||e.status==="For Revision"?' <span class="hint">at '+STAGES[stg(e)]+'</span>':'')+'</h3>'+
+    var steps=STAGES.map(function(l,i){var on=e.status==="Approved"||i<step||(i===step&&e.status!=="Rejected");return '<span class="'+(on?"on":"")+'">'+l+'</span>'}).join("");
+    var open=e.status==="Pending"||e.status==="For Revision";
+    return '<div class="req"><h3>'+esc(e.title)+' <span class="pill s-'+slug(e.status)+'">'+e.status+'</span>'+(open?' <span class="hint">at '+STAGES[step]+'</span>':'')+'</h3>'+
       '<div class="hint">'+esc(e.org)+' · '+e.type+' · '+fmt(e.date)+'</div>'+
       '<div class="steps">'+steps+'</div>'+
-      (e.remarks?'<div class="remark"><b>SAEP remarks:</b> '+esc(e.remarks)+'</div>':'')+
+      (e.remarks?'<div class="remark"><b>'+esc(e.remarkBy||"SAEP")+' remarks:</b> '+esc(e.remarks)+'</div>':'')+
       '<div class="row-actions">'+
       (e.status==="For Revision"?'<button class="btn sm ok" data-act="resubmit" data-id="'+e.id+'">Resubmit for review</button>':'')+
-      (e.status==="Pending"||e.status==="For Revision"?'<button class="btn sm bad" data-act="withdraw" data-id="'+e.id+'">Withdraw</button>':'')+
+      (open?'<button class="btn sm bad" data-act="withdraw" data-id="'+e.id+'">Withdraw</button>':'')+
       '</div></div>';
   }).join("");
 }
 $("mineList").onclick=function(e){
   var a=e.target.getAttribute("data-act");if(!a)return;
-  var id=+e.target.getAttribute("data-id"),ev=events.filter(function(x){return x.id===id})[0];if(!ev)return;
-  if(a==="resubmit"){ev.status="Pending";ev.history.push("Resubmitted");toast("Resubmitted for review")}
+  var id=+e.target.getAttribute("data-id");
+  load();
+  var ev=find(id);
+  if(!ev||ev.owner!==me.email){toast("This request no longer exists");renderMine();return}
+  if(a==="resubmit"){
+    if(ev.status!=="For Revision"){toast("Status changed: request is now "+ev.status);renderMine();return}
+    var d=daysUntil(ev.date);
+    if(d<14){toast("Event is now "+d+" days away. Withdraw and submit a new request with a later date.");return}
+    ev.history.push("Resubmitted to "+STAGES[stg(ev)]+" ("+stamp()+")");
+    ev.status="Pending";ev.remarks="";ev.remarkBy="";toast("Resubmitted for review");
+  }
   if(a==="withdraw"){
+    if(ev.status!=="Pending"&&ev.status!=="For Revision"){toast("Status changed: request is now "+ev.status);renderMine();return}
     if(e.target.getAttribute("data-sure")!=="1"){e.target.setAttribute("data-sure","1");e.target.textContent="Tap again to withdraw";return}
     events=events.filter(function(x){return x.id!==id});toast("Request withdrawn")
   }
@@ -263,7 +285,7 @@ $("mineList").onclick=function(e){
 
 /* ---------- admin ---------- */
 function renderAdmin(){
-  var counts={};STATUSES.forEach(function(s){counts[s]=0});events.forEach(function(e){counts[e.status]++});
+  var counts={};STATUSES.forEach(function(s){counts[s]=0});events.forEach(function(e){if(counts[e.status]!==undefined)counts[e.status]++});
   $("stats").innerHTML='<button class="stat'+(filterStatus==="__mine"?" on":"")+'" data-s="__mine"><b>'+events.filter(canAct).length+'</b><span>Awaiting your action</span></button><button class="stat'+(filterStatus===""?" on":"")+'" data-s=""><b>'+events.length+'</b><span>All requests</span></button>'+
     STATUSES.map(function(s){return '<button class="stat'+(filterStatus===s?" on":"")+'" data-s="'+s+'"><b>'+counts[s]+'</b><span>'+s+'</span></button>'}).join("");
   var q=$("search").value.toLowerCase(),t=$("fType").value,sort=$("fSort").value;
@@ -276,34 +298,46 @@ function renderAdmin(){
     return b.submitted-a.submitted;
   });
   $("rows").innerHTML=list.length?list.map(function(e){
-    var d=daysUntil(e.date);
+    var d=daysUntil(e.date),act=canAct(e);
     return '<tr><td>'+esc(e.org)+'</td><td>'+esc(e.title)+'</td><td>'+e.type+'</td><td>'+fmt(e.date)+'<div class="hint">'+(d<0?"Past":d+" days away")+'</div></td>'+
-      '<td><span class="pill s-'+e.status+'">'+e.status+'</span></td><td>'+(e.status==="Approved"?"Done":STAGES[stg(e)])+'</td><td><button class="btn sm'+(canAct(e)?'':' ghost')+'" data-open="'+e.id+'"'+(canAct(e)?'':' style="color:var(--ink)"')+'>'+(canAct(e)?'Review':'View')+'</button></td></tr>';
+      '<td><span class="pill s-'+slug(e.status)+'">'+e.status+'</span></td><td>'+(e.status==="Approved"?"Done":STAGES[stg(e)])+'</td><td><button class="btn sm'+(act?'':' ghost')+'" data-open="'+e.id+'"'+(act?'':' style="color:var(--ink)"')+'>'+(act?'Review':'View')+'</button></td></tr>';
   }).join(""):'<tr><td colspan="7" class="empty">No requests match these filters.</td></tr>';
 }
-$("stats").onclick=function(e){var b=e.target.closest("[data-s]");if(!b)return;filterStatus=b.getAttribute("data-s");renderAdmin()};
+$("stats").onclick=function(e){var b=e.target.closest("[data-s]");if(!b)return;load();filterStatus=b.getAttribute("data-s");renderAdmin()};
 ["search","fType","fSort"].forEach(function(id){$(id).oninput=renderAdmin});
-$("rows").onclick=function(e){var id=e.target.getAttribute("data-open");if(id)openModal(+id)};
+$("rows").onclick=function(e){var id=e.target.getAttribute("data-open");if(id){load();openModal(+id)}};
 
 function openModal(id){
-  var ev=events.filter(function(x){return x.id===id})[0];if(!ev)return;
-  var m=$("modal");
+  var ev=find(id);if(!ev)return;
+  var m=$("modal"),act=canAct(ev),past=daysUntil(ev.date)<0;
   m.innerHTML='<div class="card"><h2 id="mTitle">'+esc(ev.title)+'</h2>'+
     '<div class="hint">'+esc(ev.org)+' · '+ev.type+' · '+fmt(ev.date)+' · submitted '+new Date(ev.submitted).toLocaleDateString("en-PH")+'</div>'+
     '<p><b>Documents:</b> '+ev.docs.map(esc).join(", ")+'</p>'+
-    '<p><b>Current status:</b> <span class="pill s-'+ev.status+'">'+ev.status+'</span>'+(ev.status==="Approved"?'':' <span class="hint">at '+STAGES[stg(ev)]+'</span>')+'</p>'+
-    (canAct(ev)?'<label for="mStatus">Your decision</label><select id="mStatus"><option value="Approve">Approve'+(stg(ev)>=2?' (final approval)':' and forward to '+STAGES[stg(ev)+1])+'</option><option>For Revision</option><option>Rejected</option></select>':'<p class="hint">View only: this request is not waiting on you.</p>')+
-    (canAct(ev)?'<label for="mRemarks">Remarks for the organization</label><textarea id="mRemarks" rows="3" placeholder="Required for For Revision and Rejected">'+esc(ev.remarks)+'</textarea>':(ev.remarks?'<p><b>Remarks:</b> '+esc(ev.remarks)+'</p>':''))+
+    '<p><b>Current status:</b> <span class="pill s-'+slug(ev.status)+'">'+ev.status+'</span>'+((ev.status==="Pending"||ev.status==="For Revision")?' <span class="hint">at '+STAGES[stg(ev)]+'</span>':'')+'</p>'+
+    (act?(past?'<p class="note">The event date has already passed. This request can only be returned or rejected.</p>':'')+'<label for="mStatus">Your decision</label><select id="mStatus">'+(past?'':'<option value="Approve">Approve'+(stg(ev)>=2?' (final approval)':' and forward to '+STAGES[stg(ev)+1])+'</option>')+'<option>For Revision</option><option>Rejected</option></select>':'<p class="hint">View only: this request is not waiting on you.</p>')+
+    (act?'<label for="mRemarks">Remarks for the organization</label><textarea id="mRemarks" rows="3" maxlength="500" placeholder="Required for For Revision and Rejected">'+esc(ev.remarks)+'</textarea>':(ev.remarks?'<p><b>'+esc(ev.remarkBy||"SAEP")+' remarks:</b> '+esc(ev.remarks)+'</p>':''))+
     '<p class="msg err" id="mMsg" role="alert"></p>'+
     '<b style="font-size:13px">History</b><ul class="hist">'+ev.history.map(function(h){return '<li>'+esc(h)+'</li>'}).join("")+'</ul>'+
-    '<div class="row-actions">'+(canAct(ev)?'<button class="btn ok" id="mSave">Save decision</button>':'')+'<button class="btn ghost" id="mClose" style="color:var(--ink)">Close</button></div></div>';
-  m.classList.remove("hidden");if(canAct(ev))$("mStatus").focus();
+    '<div class="row-actions">'+(act?'<button class="btn ok" id="mSave">Save decision</button>':'')+'<button class="btn ghost" id="mClose" style="color:var(--ink)">Close</button></div></div>';
+  m.classList.remove("hidden");if(act)$("mStatus").focus();
   $("mClose").onclick=closeModal;
   if($("mSave"))$("mSave").onclick=function(){
+    load();
+    var cur=find(id);
+    if(!cur||!canAct(cur)){closeModal();renderAdmin();toast("This request was changed by someone else. Reopen it to review.");return}
     var s=$("mStatus").value,r=$("mRemarks").value.trim();
     if((s==="For Revision"||s==="Rejected")&&!r){$("mMsg").textContent="Add a remark so the organization knows what to fix.";return}
-    var who=STAGES[stg(ev)];if(s==="Approve"){ev.history.push("Approved by "+who+" ("+stamp()+")");if(stg(ev)>=2){ev.status="Approved"}else{ev.stage=stg(ev)+1}}else{ev.history.push((s==="For Revision"?"Returned for revision":"Rejected")+" by "+who+" ("+stamp()+")");ev.status=s}
-    ev.remarks=r;save();closeModal();renderAdmin();toast(s==="Approve"?"Approved":"Marked "+s);
+    if(s==="Approve"&&daysUntil(cur.date)<0){$("mMsg").textContent="The event date has passed. It cannot be approved.";return}
+    var who=STAGES[stg(cur)],note=r?" — "+r:"";
+    if(s==="Approve"){
+      cur.history.push("Approved by "+who+" ("+stamp()+")"+note);
+      if(stg(cur)>=2){cur.status="Approved"}else{cur.stage=stg(cur)+1}
+      cur.remarks="";cur.remarkBy="";
+    }else{
+      cur.history.push((s==="For Revision"?"Returned for revision":"Rejected")+" by "+who+" ("+stamp()+")"+note);
+      cur.status=s;cur.remarks=r;cur.remarkBy=who;
+    }
+    save();closeModal();renderAdmin();toast(s==="Approve"?"Approved":"Marked "+s);
   };
 }
 function closeModal(){$("modal").classList.add("hidden");$("modal").innerHTML=""}
@@ -313,10 +347,9 @@ document.onkeydown=function(e){if(e.key==="Escape")closeModal()};
 load();
 })();
 </script>
- <footer style="text-align:center; padding:20px; color:#666; font-size:14px;">
-    <p>Student Event Registration and Approval Management System</p>
-    <p>© 2026 | Developed for Student Event Management</p>
+<footer style="text-align:center;padding:20px;color:var(--mute);font-size:14px">
+  <p>Student Event Registration and Approval Management System</p>
+  <p>© 2026 | Developed for Student Event Management</p>
 </footer>
-
 </body>
 </html>
